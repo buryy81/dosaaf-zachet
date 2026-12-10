@@ -1,0 +1,842 @@
+[
+  {
+    "slug": "dalnoboyschik",
+    "file": "Дальнобойщик.png",
+    "folder": "вождение",
+    "category": "driving",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "zagloh-no-ne",
+    "file": "Заглох но не.png",
+    "folder": "вождение",
+    "category": "driving",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "slug": "kapitan-dzhek-vorobey",
+    "file": "Капитан джек воробей.png",
+    "folder": "вождение",
+    "category": "driving",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "slug": "korol-paralelnoy",
+    "file": "Король паралельной.png",
+    "folder": "вождение",
+    "category": "driving",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "slug": "ledokol",
+    "file": "Ледокол.png",
+    "folder": "вождение",
+    "category": "driving",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "master-ruchnika",
+    "file": "Мастер ручника.png",
+    "folder": "вождение",
+    "category": "driving",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "mehanika-dlya-silnyh",
+    "file": "Механика для сильных.png",
+    "folder": "вождение",
+    "category": "driving",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "nochnoy-dozor",
+    "file": "Ночной дозор.png",
+    "folder": "вождение",
+    "category": "driving",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "perevozchik",
+    "file": "Перевозчик.png",
+    "folder": "вождение",
+    "category": "driving",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "sobral-vseh",
+    "file": "Собрал всех.png",
+    "folder": "вождение",
+    "category": "driving",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "slug": "syn-maminoy-podrugi",
+    "file": "Сын маминой подруги.png",
+    "folder": "вождение",
+    "category": "driving",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "teoretik-zanuda",
+    "file": "Теоретик-зануда.png",
+    "folder": "вождение",
+    "category": "driving",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "hrust",
+    "file": "Хруст.png",
+    "folder": "вождение",
+    "category": "driving",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "shef-dva-schetchika",
+    "file": "Шеф два счетчика.png",
+    "folder": "вождение",
+    "category": "driving",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "slug": "shumaher-na-minimalkah",
+    "file": "Шумахер на минималках.png",
+    "folder": "вождение",
+    "category": "driving",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "slug": "belka-v-glaz",
+    "file": "Белка в глаз.png",
+    "folder": "Тир",
+    "category": "shooting",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "slug": "voroshilovskiy-strelok",
+    "file": "Ворошиловский стрелок.png",
+    "folder": "Тир",
+    "category": "shooting",
+    "width": 1024,
+    "height": 1280
+  },
+  {
+    "slug": "glaz-almaz",
+    "file": "Глаз алмаз.png",
+    "folder": "Тир",
+    "category": "shooting",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "slug": "dzhon-uik",
+    "file": "Джон Уик.png",
+    "folder": "Тир",
+    "category": "shooting",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "zapah-poroha-po-utram",
+    "file": "Запах пороха по утрам.png",
+    "folder": "Тир",
+    "category": "shooting",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "moloko-tozhe-rezultat",
+    "file": "Молоко тоже результат.png",
+    "folder": "Тир",
+    "category": "shooting",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "slug": "ne-promah",
+    "file": "Не промах.png",
+    "folder": "Тир",
+    "category": "shooting",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "novaya-kvadratnaya-emblema-dostizheniya-dlya-avtoshkolno-sportivnoy-serii-izobrazhenie-1-tolko",
+    "file": "Новая квадратная эмблема достижения для автошкольно-спортивной серии. Изображение 1 — только….png",
+    "folder": "Тир",
+    "category": "shooting",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "oruzheynyy-baron",
+    "file": "Оружейный барон.png",
+    "folder": "Тир",
+    "category": "shooting",
+    "width": 1024,
+    "height": 1280
+  },
+  {
+    "slug": "robin-gud",
+    "file": "Робин Гуд.png",
+    "folder": "Тир",
+    "category": "shooting",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "svintsovyy-dozhd",
+    "file": "Свинцовый дождь.png",
+    "folder": "Тир",
+    "category": "shooting",
+    "width": 1122,
+    "height": 1402
+  },
+  {
+    "slug": "sladkaya-parochka",
+    "file": "Сладкая парочка.png",
+    "folder": "Тир",
+    "category": "shooting",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "snayper-na-divane",
+    "file": "Снайпер на диване.png",
+    "folder": "Тир",
+    "category": "shooting",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "slug": "terminator",
+    "file": "Терминатор.png",
+    "folder": "Тир",
+    "category": "shooting",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "tihiy-omut",
+    "file": "Тихий омут.png",
+    "folder": "Тир",
+    "category": "shooting",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "vdv-v-dushe",
+    "file": "ВДВ в душе.png",
+    "folder": "Парашют",
+    "category": "sky",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "slug": "vyshe-tolko-zvezdy",
+    "file": "Выше только звезды.png",
+    "folder": "Парашют",
+    "category": "sky",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "ikar-no-s-zapaskoy",
+    "file": "Икар но с запаской.png",
+    "folder": "Парашют",
+    "category": "sky",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "myagkaya-posadka",
+    "file": "Мягкая посадка.png",
+    "folder": "Парашют",
+    "category": "sky",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "pervym-delom-samolety",
+    "file": "Первым делом самолеты.png",
+    "folder": "Парашют",
+    "category": "sky",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "povelitel-dronov",
+    "file": "Повелитель дронов.png",
+    "folder": "Парашют",
+    "category": "sky",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "chelovek-ptitsa",
+    "file": "Человек птица.png",
+    "folder": "Парашют",
+    "category": "sky",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "nebesnyy-tihohod",
+    "file": "небесный тихоход.png",
+    "folder": "Парашют",
+    "category": "sky",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "ot-vinta",
+    "file": "от винта.png",
+    "folder": "Парашют",
+    "category": "sky",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "shag-v-bezdnu",
+    "file": "шаг в бездну.png",
+    "folder": "Парашют",
+    "category": "sky",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "vynoslivyy",
+    "file": "Выносливый.png",
+    "folder": "Техника и спорт",
+    "category": "sport",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "gryazi-ne-boyus",
+    "file": "Грязи не боюсь.png",
+    "folder": "Техника и спорт",
+    "category": "sport",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "dvukolesnyy-monstr",
+    "file": "Двуколесный монстр.png",
+    "folder": "Техника и спорт",
+    "category": "sport",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "zheleznyy-chelovek",
+    "file": "Железный человек.png",
+    "folder": "Техника и спорт",
+    "category": "sport",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "kachok",
+    "file": "Качок.png",
+    "folder": "Техника и спорт",
+    "category": "sport",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "mehanik-ot-boga",
+    "file": "Механик от бога.png",
+    "folder": "Техника и спорт",
+    "category": "sport",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "morskoy-kotik",
+    "file": "Морской котик.png",
+    "folder": "Техника и спорт",
+    "category": "sport",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "poul-pozishn",
+    "file": "Поул позишн.png",
+    "folder": "Техника и спорт",
+    "category": "sport",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "rembo",
+    "file": "Рэмбо.png",
+    "folder": "Техника и спорт",
+    "category": "sport",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "skalolaz",
+    "file": "Скалолаз.png",
+    "folder": "Техника и спорт",
+    "category": "sport",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "sportsmen-i-komsomolets",
+    "file": "Спортсмен и комсомолец.png",
+    "folder": "Техника и спорт",
+    "category": "sport",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "tanki-gryazi-ne-boyatsya",
+    "file": "Танки грязи не боятся.png",
+    "folder": "Техника и спорт",
+    "category": "sport",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "forsazh-dosaaf-drift",
+    "file": "Форсаж ДОСААФ дрифт.png",
+    "folder": "Техника и спорт",
+    "category": "sport",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "mamkin-strakbolist",
+    "file": "мамкин стракболист.png",
+    "folder": "Техника и спорт",
+    "category": "sport",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "serebryannaya-pulya",
+    "file": "серебрянная пуля.png",
+    "folder": "Техника и спорт",
+    "category": "sport",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "slug": "bear-grilz",
+    "file": "Беар грилз.png",
+    "folder": "Такт медицина",
+    "category": "medical",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "zhgut-nalodil",
+    "file": "Жгут налодил.png",
+    "folder": "Такт медицина",
+    "category": "medical",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "k-boyu-gotov",
+    "file": "К бою готов.png",
+    "folder": "Такт медицина",
+    "category": "medical",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "kompas-ne-vret",
+    "file": "Компас не врет.png",
+    "folder": "Такт медицина",
+    "category": "medical",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "slug": "podorozhnik-ne-pomozhet",
+    "file": "Подорожник не поможет.png",
+    "folder": "Такт медицина",
+    "category": "medical",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "slug": "polevaya-kuhnya",
+    "file": "Полевая кухня.png",
+    "folder": "Такт медицина",
+    "category": "medical",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "uzel-na-pamyat",
+    "file": "Узел на память.png",
+    "folder": "Такт медицина",
+    "category": "medical",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "ogon-bez-spichek",
+    "file": "огонь без спичек.png",
+    "folder": "Такт медицина",
+    "category": "medical",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "razvedtchik",
+    "file": "разведтчик.png",
+    "folder": "Такт медицина",
+    "category": "medical",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "stroykiy-olovyannyy-soldat",
+    "file": "стройкий оловянный солдат.png",
+    "folder": "Такт медицина",
+    "category": "medical",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "azbuka-morze",
+    "file": "Азбука морзе.png",
+    "folder": "Кинология радио",
+    "category": "cyno",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "glavnyy-po-tarelochkam",
+    "file": "Главный по тарелочкам.png",
+    "folder": "Кинология радио",
+    "category": "cyno",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "kibersportsmen",
+    "file": "Киберспортсмен.png",
+    "folder": "Кинология радио",
+    "category": "cyno",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "malenkiy-konstruktor",
+    "file": "Маленький конструктор.png",
+    "folder": "Кинология радио",
+    "category": "cyno",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "muhtar-ko-mne",
+    "file": "Мухтар ко мне.png",
+    "folder": "Кинология радио",
+    "category": "cyno",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "slug": "na-1-volne",
+    "file": "На 1 волне.png",
+    "folder": "Кинология радио",
+    "category": "cyno",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "ohota-na-lis",
+    "file": "Охота на лис.png",
+    "folder": "Кинология радио",
+    "category": "cyno",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "slug": "sobaka-podozrevaka",
+    "file": "Собака-подозревака.png",
+    "folder": "Кинология радио",
+    "category": "cyno",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "haker-patriot",
+    "file": "Хакер патриот.png",
+    "folder": "Кинология радио",
+    "category": "cyno",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "horoshiy-malchik",
+    "file": "Хороший мальчик.png",
+    "folder": "Кинология радио",
+    "category": "cyno",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "volonter",
+    "file": "Волонтер.png",
+    "folder": "Соц активность",
+    "category": "social",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "vyrbovschik",
+    "file": "Вырбовщик.png",
+    "folder": "Соц активность",
+    "category": "social",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "slug": "zvezda-tik-tok",
+    "file": "Звезда Тик-ток.png",
+    "folder": "Соц активность",
+    "category": "social",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "slug": "komandir-vzvoda",
+    "file": "Командир взвода.png",
+    "folder": "Соц активность",
+    "category": "social",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "litso-s-oblozhki",
+    "file": "Лицо с обложки.png",
+    "folder": "Соц активность",
+    "category": "social",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "slug": "patriot",
+    "file": "Патриот.png",
+    "folder": "Соц активность",
+    "category": "social",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "svoy-v-dosku",
+    "file": "Свой в доску.png",
+    "folder": "Соц активность",
+    "category": "social",
+    "width": 1024,
+    "height": 1280
+  },
+  {
+    "slug": "semeynyy-podryad",
+    "file": "Семейный подряд.png",
+    "folder": "Соц активность",
+    "category": "social",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "schedraya-dusha",
+    "file": "Щедрая душа.png",
+    "folder": "Соц активность",
+    "category": "social",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "bodryachkom",
+    "file": "Бодрячком.png",
+    "folder": "Приложение",
+    "category": "app",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "slug": "vyhodnye-s-polzoy",
+    "file": "Выходные с пользой.png",
+    "folder": "Приложение",
+    "category": "app",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "pervoprohodets",
+    "file": "Первопроходец.png",
+    "folder": "Приложение",
+    "category": "app",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "slug": "tranzhira",
+    "file": "Транжира.png",
+    "folder": "Приложение",
+    "category": "app",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "slug": "otlichnik-boevoy-podgotovki",
+    "file": "отличник боевой подготовки.png",
+    "folder": "Приложение",
+    "category": "app",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "pyatnitsa-razvratnitsa",
+    "file": "пятница-развратница.png",
+    "folder": "Приложение",
+    "category": "app",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "rota-podem",
+    "file": "рота подъем.png",
+    "folder": "Приложение",
+    "category": "app",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "s-dr",
+    "file": "с др.png",
+    "folder": "Приложение",
+    "category": "app",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "sova-na-dezhurstve",
+    "file": "сова на дежурстве.png",
+    "folder": "Приложение",
+    "category": "app",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "erudit",
+    "file": "эрудит.png",
+    "folder": "Приложение",
+    "category": "app",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "veteran-prilozheniya",
+    "file": "Ветеран приложения.png",
+    "folder": "Секретный",
+    "category": "secret",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "slug": "zhenschina-boginya",
+    "file": "Женщина - богиня.png",
+    "folder": "Секретный",
+    "category": "secret",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "kollektsioner",
+    "file": "Коллекционер.png",
+    "folder": "Секретный",
+    "category": "secret",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "slug": "legenda-dosaaf",
+    "file": "Легенда ДОСААФ.png",
+    "folder": "Секретный",
+    "category": "secret",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "slug": "na-vse-ruki",
+    "file": "На все руки.png",
+    "folder": "Секретный",
+    "category": "secret",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "novogodniy-prizyv",
+    "file": "Новогодний призыв.png",
+    "folder": "Секретный",
+    "category": "secret",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "sekretnoe-dostizhenie",
+    "file": "Секретное достижение.png",
+    "folder": "Секретный",
+    "category": "secret",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "sekretnyy-agent",
+    "file": "Секретный агент.png",
+    "folder": "Секретный",
+    "category": "secret",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "schastlivchik",
+    "file": "Счастливчик.png",
+    "folder": "Секретный",
+    "category": "secret",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "universalnyy-soldat",
+    "file": "Универсальный солдат.png",
+    "folder": "Секретный",
+    "category": "secret",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "slug": "chelovek-orkestr",
+    "file": "Человек-оркестр.png",
+    "folder": "Секретный",
+    "category": "secret",
+    "width": 1024,
+    "height": 1024
+  }
+]
