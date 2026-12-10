@@ -3,7 +3,7 @@
 Сайт ДОСААФ России с программой лояльности: главная о направлениях, каталог 105 достижений,
 каталог наград и личный кабинет участника. Учебный проект, демо.
 
-**Демо:** `https://<username>.github.io/<repo>/` — замените на ссылку своего репозитория.
+**Демо:** https://buryy81.github.io/dosaaf-zachet/
 
 ## Что можно потрогать
 
@@ -63,13 +63,15 @@ docs/                    спецификация и план реализаци
 
 ## Деплой на GitHub Pages
 
-1. Создайте репозиторий на GitHub и запушьте ветку `main`.
-2. В настройках репозитория: **Settings → Pages → Source: GitHub Actions**.
-3. Workflow `.github/workflows/deploy.yml` соберёт проект и опубликует его.
-4. Ссылка появится в разделе Pages; замените ей строку в начале README.
+Сайт уже опубликован: https://buryy81.github.io/dosaaf-zachet/
 
-`vite.config.ts` берёт `base` из `GITHUB_REPOSITORY`, поэтому проект работает из подпапки
-`/<repo>/` без правок.
+Как это устроено:
+
+1. Репозиторий: https://github.com/buryy81/dosaaf-zachet
+2. **Settings → Pages → Source: GitHub Actions**.
+3. Workflow `.github/workflows/deploy.yml` собирает проект на каждый push в `main`.
+4. `vite.config.ts` берёт `base` из `GITHUB_REPOSITORY`, поэтому проект работает из подпапки
+   `/<repo>/` без правок.
 
 ## Ограничения
 
