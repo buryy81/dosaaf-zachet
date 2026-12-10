@@ -19,7 +19,7 @@ type Props = {
 };
 
 export function AppProvider({ children, initialState }: Props) {
-  const [state, dispatch] = useReducer(reducer, initialState ?? loadState());
+  const [state, dispatch] = useReducer(reducer, initialState, (init) => init ?? loadState());
 
   useEffect(() => {
     saveState(state);
