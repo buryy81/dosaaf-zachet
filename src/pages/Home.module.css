@@ -213,6 +213,12 @@
   max-width: 860px;
 }
 
+@media (max-width: 1360px) {
+  .s2 {
+    right: 0;
+  }
+}
+
 @media (max-width: 1000px) {
   .heroGrid {
     gap: 32px;

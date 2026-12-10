@@ -46,7 +46,7 @@ export function QuizCard({ question, result, points, onAnswer }: Props) {
         })}
       </div>
       {done && (
-        <div className={styles.result} data-correct={result}>
+        <div className={styles.result} data-correct={result} role="status" aria-live="polite">
           <strong>{result ? `Верно. +${points} баллов` : 'Неверно'}</strong>
           <p>{question.explanation}</p>
         </div>

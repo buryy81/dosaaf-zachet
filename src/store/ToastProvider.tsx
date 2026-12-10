@@ -1,4 +1,13 @@
-import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import styles from './ToastProvider.module.css';
 
 type ToastApi = { show: (message: string) => void };
@@ -10,13 +19,21 @@ const ToastContext = createContext<ToastApi | null>(null);
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const nextId = useRef(1);
+  const timers = useRef<number[]>([]);
+
+  useEffect(() => {
+    return () => {
+      timers.current.forEach((timer) => window.clearTimeout(timer));
+    };
+  }, []);
 
   const show = useCallback((message: string) => {
     const id = nextId.current++;
     setToasts((list) => [...list, { id, message }]);
-    window.setTimeout(() => {
+    const timer = window.setTimeout(() => {
       setToasts((list) => list.filter((t) => t.id !== id));
     }, 3800);
+    timers.current.push(timer);
   }, []);
 
   const api = useMemo(() => ({ show }), [show]);

@@ -6,7 +6,3 @@ export function plural(n: number, one: string, few: string, many: string): strin
   if (last === 1) return one;
   return many;
 }
-
-export function pluralize(n: number, one: string, few: string, many: string): string {
-  return `${n} ${plural(n, one, few, many)}`;
-}

@@ -8,6 +8,7 @@ import { ACHIEVEMENT_BY_ID } from '../data/achievements';
 import { DIRECTIONS } from '../data/directions';
 import { PHOTO_BY_ID } from '../data/photos';
 import { photoUrl, iconUrl } from '../lib/assets';
+import { scrollToId } from '../lib/scroll';
 import { formatDate, daysUntil } from '../lib/date';
 import { rankProgress, unlockedCount } from '../store/selectors';
 import { useApp } from '../store/AppState';
@@ -58,7 +59,7 @@ export function Home() {
   const { state } = useApp();
   const count = unlockedCount(state);
   const progress = rankProgress(count);
-  const currentLevel = state.user ? progress.current.level : 3;
+  const currentLevel = progress.current.level;
   const promoDays = state.promo ? daysUntil(state.promo.expiresAt) : 0;
 
   const directions = useMemo(() => {
@@ -71,9 +72,7 @@ export function Home() {
   }, [state.interests]);
 
   const scrollToHow = () => {
-    document.getElementById('how')?.scrollIntoView({
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-    });
+    scrollToId('how');
   };
 
   return (
@@ -106,15 +105,19 @@ export function Home() {
               width={800}
               height={1000}
             />
-            {HERO_STICKERS.map((id, index) => (
-              <img
-                key={id}
-                className={`${styles.heroSticker} ${styles[`s${index + 1}`]}`}
-                src={iconUrl(ACHIEVEMENT_BY_ID[id].icon, 448)}
-                alt=""
-                aria-hidden="true"
-              />
-            ))}
+            {HERO_STICKERS.map((id, index) => {
+              const sticker = ACHIEVEMENT_BY_ID[id];
+              if (!sticker) return null;
+              return (
+                <img
+                  key={id}
+                  className={`${styles.heroSticker} ${styles[`s${index + 1}`]}`}
+                  src={iconUrl(sticker.icon, 448)}
+                  alt=""
+                  aria-hidden="true"
+                />
+              );
+            })}
           </div>
         </Container>
       </section>
@@ -123,7 +126,7 @@ export function Home() {
         <Container>
           <div className={styles.stats}>
             <div className={styles.statItem}>
-              <Stat value="105" label="достижений в десяти направлениях" />
+              <Stat value="105" label="достижений в девяти категориях" />
             </div>
             <div className={styles.statItem}>
               <Stat value="10" label="званий от рекрута до легенды" />
@@ -162,6 +165,7 @@ export function Home() {
         <div className={styles.dirGrid}>
           {directions.map((direction) => {
             const photo = PHOTO_BY_ID[direction.photoId];
+            if (!photo) return null;
             return (
               <a
                 className={styles.dirCard}
@@ -240,7 +244,9 @@ export function Home() {
                   <p>
                     Обычные баллы живут 12 месяцев с последней активности, промо — 30–60 дней.
                     {state.promo
-                      ? ` Сейчас ${state.promo.amount} промо-баллов сгорят ${formatDate(state.promo.expiresAt)}, через ${promoDays} дн.`
+                      ? promoDays >= 0
+                        ? ` Сейчас ${state.promo.amount} промо-баллов сгорят ${formatDate(state.promo.expiresAt)}, через ${promoDays} дн.`
+                        : ` Сейчас ${state.promo.amount} промо-баллов уже сгорели — получите новые за визит.`
                       : ''}
                   </p>
                 ),

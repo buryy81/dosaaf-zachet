@@ -16,10 +16,18 @@ function renderAt(url: string) {
 }
 
 describe('Achievements', () => {
-  it('фильтрует по категории из адреса', () => {
+  it('фильтрует по категории из адреса и показывает условие', () => {
     renderAt('/achievements?category=shooting');
     expect(screen.getByText('Ворошиловский стрелок')).toBeInTheDocument();
+    expect(screen.getByText('Выбить 45+ из 50 очков в тире')).toBeInTheDocument();
     expect(screen.queryByText('Шумахер на минималках')).not.toBeInTheDocument();
+  });
+
+  it('не раскрывает условие закрытого секретного достижения', () => {
+    renderAt('/achievements');
+    const secret = screen.getByRole('button', { name: /Ветеран приложения/ });
+    expect(secret).toHaveAttribute('aria-label', 'Ветеран приложения: секретное достижение');
+    expect(screen.queryByText(/Провести в программе лояльности ровно 1 год/)).not.toBeInTheDocument();
   });
 
   it('сбрасывает неизвестную категорию и не падает', () => {

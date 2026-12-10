@@ -37,12 +37,6 @@ export function formatDate(iso: string): string {
   return `${d.getDate()} ${MONTHS[d.getMonth()]}`;
 }
 
-export function formatDateFull(iso: string): string {
-  if (!iso) return '';
-  const d = parseISO(iso);
-  return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
-}
-
 export function daysUntil(iso: string, from: string = todayISO()): number {
   const diff = parseISO(iso).getTime() - parseISO(from).getTime();
   return Math.round(diff / 86400000);

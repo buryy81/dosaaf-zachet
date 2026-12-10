@@ -1,7 +1,6 @@
 import type { Achievement, AppState, CategoryId, Rank } from '../data/types';
 import { ACHIEVEMENTS } from '../data/achievements';
 import { RANKS } from '../data/ranks';
-import { REWARDS } from '../data/rewards';
 
 export function unlockedCount(state: AppState): number {
   return Object.keys(state.unlocked).length;
@@ -40,6 +39,9 @@ export function canAfford(state: AppState, cost: number): boolean {
   return state.points >= cost;
 }
 
-export function affordableRewards(state: AppState): number {
-  return REWARDS.filter((r) => canAfford(state, r.cost)).length;
+/** Сколько достижений категории открыто и сколько всего. */
+export function categoryProgress(state: AppState, category: CategoryId): { done: number; total: number } {
+  const items = ACHIEVEMENTS.filter((a) => a.category === category);
+  const done = items.filter((a) => Boolean(state.unlocked[a.id])).length;
+  return { done, total: items.length };
 }

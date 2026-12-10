@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Container } from '../components/layout/Container';
 import { AchievementCard } from '../components/modules/AchievementCard';
@@ -26,6 +26,12 @@ export function Achievements() {
     ? (rawCategory as CategoryId)
     : 'all';
 
+  useEffect(() => {
+    if (rawCategory && !CATEGORIES.some((item) => item.id === rawCategory)) {
+      setParams({}, { replace: true });
+    }
+  }, [rawCategory, setParams]);
+
   const count = unlockedCount(state);
 
   const list = useMemo(() => {
@@ -34,9 +40,11 @@ export function Achievements() {
       if (category !== 'all' && a.category !== category) return false;
       if (!showSecrets && a.secret) return false;
       if (!q) return true;
-      return `${a.title} ${a.condition}`.toLowerCase().includes(q);
+      const hidden = a.secret && !state.unlocked[a.id];
+      const haystack = hidden ? a.title : `${a.title} ${a.condition}`;
+      return haystack.toLowerCase().includes(q);
     });
-  }, [category, query, showSecrets]);
+  }, [category, query, showSecrets, state.unlocked]);
 
   const resetFilters = () => {
     setQuery('');

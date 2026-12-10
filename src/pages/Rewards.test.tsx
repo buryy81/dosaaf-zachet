@@ -26,8 +26,8 @@ describe('Rewards', () => {
     renderWithPoints(149);
     const coffee = screen.getByText('Кофе на автодроме').closest('article');
     expect(coffee).toBeTruthy();
-    expect(within(coffee!).queryByRole('button', { name: /Списать/ })).not.toBeInTheDocument();
-    expect(within(coffee!).getByText(/Не хватает 1 балл/)).toBeInTheDocument();
+    const button = within(coffee!).getByRole('button', { name: /Не хватает 1 балла/ });
+    expect(button).toBeDisabled();
   });
 
   it('разрешает списание при балансе ровно равном цене', () => {

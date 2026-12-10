@@ -1,7 +1,7 @@
 import type { Reward } from '../../data/types';
 import { PHOTO_BY_ID } from '../../data/photos';
 import { photoUrl } from '../../lib/assets';
-import { formatNumber, pointsWord } from '../../lib/format';
+import { formatNumber, missingPointsWord, pointsWord } from '../../lib/format';
 import { Badge, Button } from '../ui/primitives';
 import styles from './RewardCard.module.css';
 
@@ -61,9 +61,9 @@ export function RewardCard({ reward, points, loggedIn, onOpen }: Props) {
               Списать
             </Button>
           ) : (
-            <span className={styles.missing}>
-              Не хватает {formatNumber(missing)} {pointsWord(missing)}
-            </span>
+            <Button size="sm" disabled className={styles.missingBtn}>
+              Не хватает {formatNumber(missing)} {missingPointsWord(missing)}
+            </Button>
           )}
         </div>
       </div>

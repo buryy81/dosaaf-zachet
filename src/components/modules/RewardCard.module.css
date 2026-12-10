@@ -80,7 +80,13 @@
   font-variant-numeric: tabular-nums;
 }
 
-.missing {
-  font-size: 13px;
-  color: var(--ink-2);
+.missingBtn {
+  white-space: normal;
+  height: auto;
+  min-height: 36px;
+  padding: 8px 12px;
+  font-size: 12px;
+  line-height: 1.25;
+  max-width: 60%;
+  text-align: right;
 }

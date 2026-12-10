@@ -13,6 +13,7 @@ export function RankLadder({ currentLevel }: { currentLevel: number }) {
             <li
               key={rank.level}
               className={cx(styles.step, passed && styles.passed, current && styles.current)}
+              aria-current={current ? 'step' : undefined}
             >
               <span className={styles.range}>{rank.max === null ? '95+' : `${rank.min}–${rank.max}`}</span>
               <span className={styles.title}>{rank.title}</span>

@@ -2,16 +2,18 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Container } from '../components/layout/Container';
 import { AchievementCard } from '../components/modules/AchievementCard';
+import { AchievementModal } from '../components/modules/AchievementModal';
 import { HistoryList } from '../components/modules/HistoryList';
 import { QrModal } from '../components/modules/QrModal';
 import { QuizCard } from '../components/modules/QuizCard';
 import { Badge, Button, Progress } from '../components/ui/primitives';
 import { ACHIEVEMENTS } from '../data/achievements';
 import { quizForDate } from '../data/quiz';
-import type { CategoryId } from '../data/types';
+import type { Achievement, CategoryId } from '../data/types';
 import { formatDate, daysUntil, todayISO } from '../lib/date';
 import { formatNumber, pointsWord } from '../lib/format';
-import { nextLockedForCategory, rankProgress, unlockedCount } from '../store/selectors';
+import { plural } from '../lib/plural';
+import { categoryProgress, nextLockedForCategory, rankProgress, unlockedCount } from '../store/selectors';
 import { useApp } from '../store/AppState';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useToast } from '../store/ToastProvider';
@@ -32,11 +34,12 @@ function useCountUp(value: number): number {
     let raf = 0;
     const tick = (now: number) => {
       const progress = Math.min(1, (now - start) / 600);
-      setDisplay(Math.round(from + (value - from) * progress));
+      const next = Math.round(from + (value - from) * progress);
+      setDisplay(next);
+      previous.current = next;
       if (progress < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    previous.current = value;
     return () => cancelAnimationFrame(raf);
   }, [value]);
 
@@ -48,6 +51,7 @@ export function Cabinet() {
   const { state, dispatch } = useApp();
   const toast = useToast();
   const [qrOpen, setQrOpen] = useState(false);
+  const [unlockedAchievement, setUnlockedAchievement] = useState<Achievement | null>(null);
   const today = todayISO();
   const question = quizForDate(today);
   const balance = useCountUp(state.points);
@@ -71,11 +75,12 @@ export function Cabinet() {
     const next = nextLockedForCategory(state, category);
     dispatch({ type: 'CONFIRM_VISIT', category, amount: 250, place });
     setQrOpen(false);
-    toast.show(
-      next
-        ? `+250 баллов. Открыто «${next.title}»`
-        : '+250 баллов. Все достижения направления уже собраны',
-    );
+    if (next) {
+      setUnlockedAchievement(next);
+      toast.show('+250 баллов');
+    } else {
+      toast.show('+250 баллов. Все достижения направления уже собраны');
+    }
   };
 
   return (
@@ -104,7 +109,10 @@ export function Cabinet() {
             </div>
             {state.promo && (
               <p className={styles.promo}>
-                {state.promo.amount} промо-баллов сгорят {formatDate(state.promo.expiresAt)} · через {promoDays} дн.
+                {state.promo.amount} промо-баллов{' '}
+                {promoDays >= 0
+                  ? `сгорят ${formatDate(state.promo.expiresAt)} · через ${promoDays} дн.`
+                  : 'уже сгорели — начислите новые визитом'}
               </p>
             )}
           </div>
@@ -121,7 +129,7 @@ export function Cabinet() {
 
             <section className={styles.section}>
               <div className={styles.sectionHead}>
-                <h2 className={styles.sectionTitle}>История начислений</h2>
+                <h2 className={styles.sectionTitle}>Последние операции</h2>
                 <Link to="/profile" className={styles.more}>
                   Профиль
                 </Link>
@@ -139,6 +147,14 @@ export function Cabinet() {
               <Button full onClick={() => setQrOpen(true)}>
                 Показать QR
               </Button>
+              <div className={styles.quick}>
+                <Link to="/rewards" className={styles.quickLink}>
+                  Потратить баллы
+                </Link>
+                <Link to="/achievements" className={styles.quickLink}>
+                  Все достижения
+                </Link>
+              </div>
             </div>
 
             <div className={styles.streak}>
@@ -149,7 +165,8 @@ export function Cabinet() {
                 ))}
               </div>
               <p className={styles.asideText}>
-                {state.streak} {state.streak === 1 ? 'день' : 'дней'} подряд. Заходите завтра, чтобы не сбросить.
+                {state.streak} {plural(state.streak, 'день', 'дня', 'дней')} подряд. Заходите завтра, чтобы не
+                сбросить.
               </p>
             </div>
 
@@ -161,14 +178,27 @@ export function Cabinet() {
                 </Link>
               </div>
               <div className={styles.nextGrid}>
-                {nextGoals.map((achievement) => (
-                  <AchievementCard
-                    key={achievement.id}
-                    achievement={achievement}
-                    to="/achievements"
-                    size="sm"
-                  />
-                ))}
+                {nextGoals.map((achievement) => {
+                  const progressByCategory = categoryProgress(state, achievement.category);
+                  return (
+                    <div className={styles.goal} key={achievement.id}>
+                      <AchievementCard
+                        achievement={achievement}
+                        to={`/achievements?category=${achievement.category}`}
+                        size="sm"
+                      />
+                      <div className={styles.goalMeta}>
+                        <span>
+                          {progressByCategory.done} из {progressByCategory.total} в категории
+                        </span>
+                        <Progress
+                          value={(progressByCategory.done / progressByCategory.total) * 100}
+                          label={`Открыто ${progressByCategory.done} из ${progressByCategory.total}`}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </aside>
@@ -176,6 +206,14 @@ export function Cabinet() {
       </Container>
 
       {qrOpen && <QrModal onConfirm={confirmVisit} onClose={() => setQrOpen(false)} />}
+
+      {unlockedAchievement && (
+        <AchievementModal
+          achievement={unlockedAchievement}
+          unlockedAt={todayISO()}
+          onClose={() => setUnlockedAchievement(null)}
+        />
+      )}
     </div>
   );
 }

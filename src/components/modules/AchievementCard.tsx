@@ -26,6 +26,9 @@ function LockIcon() {
 export function AchievementCard({ achievement, unlockedAt, onOpen, to, size = 'md' }: Props) {
   const unlocked = Boolean(unlockedAt);
   const hidden = achievement.secret && !unlocked;
+  const label = hidden
+    ? `${achievement.title}: секретное достижение`
+    : `${achievement.title}: ${achievement.condition}`;
 
   const inner = (
     <>
@@ -41,6 +44,9 @@ export function AchievementCard({ achievement, unlockedAt, onOpen, to, size = 'm
         {!unlocked && <LockIcon />}
       </span>
       <span className={styles.title}>{achievement.title}</span>
+      {size === 'md' && (
+        <span className={styles.condition}>{hidden ? 'Условие скрыто' : achievement.condition}</span>
+      )}
       <span className={styles.meta}>
         {hidden ? 'Секретное достижение' : `${unlocked ? 'Получено' : 'Награда'} · +${achievement.points}`}
       </span>
@@ -51,19 +57,14 @@ export function AchievementCard({ achievement, unlockedAt, onOpen, to, size = 'm
 
   if (to) {
     return (
-      <Link to={to} className={className} aria-label={`${achievement.title}: ${achievement.condition}`}>
+      <Link to={to} className={className} aria-label={label}>
         {inner}
       </Link>
     );
   }
 
   return (
-    <button
-      type="button"
-      className={className}
-      onClick={onOpen}
-      aria-label={`${achievement.title}: ${achievement.condition}`}
-    >
+    <button type="button" className={className} onClick={onOpen} aria-label={label}>
       {inner}
     </button>
   );

@@ -46,9 +46,14 @@
 }
 
 .search:focus {
-  outline: none;
   border-color: var(--ink);
   box-shadow: 0 0 0 3px rgba(20, 22, 26, 0.08);
+}
+
+.search:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+  border-color: var(--red);
 }
 
 .secretToggle {
@@ -147,7 +152,5 @@
   .chips::-webkit-scrollbar {
     display: none;
   }
+}
 
-  .chip {
-    flex: none;
-  }}

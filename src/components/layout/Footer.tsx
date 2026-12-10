@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { PHOTOS } from '../../data/photos';
 import { logoUrl } from '../../lib/assets';
+import { scrollToId } from '../../lib/scroll';
 import { useApp } from '../../store/AppState';
 import { useToast } from '../../store/ToastProvider';
 import { Modal } from '../ui/Modal';
@@ -15,9 +16,8 @@ export function Footer() {
   const [creditsOpen, setCreditsOpen] = useState(false);
 
   const goToRules = () => {
-    const scroll = () => document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth' });
     navigate('/');
-    window.setTimeout(scroll, 80);
+    scrollToId('faq');
   };
 
   const reset = () => {

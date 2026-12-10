@@ -16,8 +16,8 @@ export function buttonClass(variant: Variant = 'primary', size: Size = 'md', ful
   return cx(styles.btn, styles[variant], styles[size], full && styles.full);
 }
 
-export function Button({ variant = 'primary', size = 'md', full = false, className, ...rest }: ButtonProps) {
-  return <button className={cx(buttonClass(variant, size, full), className)} {...rest} />;
+export function Button({ variant = 'primary', size = 'md', full = false, className, type = 'button', ...rest }: ButtonProps) {
+  return <button type={type} className={cx(buttonClass(variant, size, full), className)} {...rest} />;
 }
 
 type ButtonLinkProps = {
@@ -27,11 +27,20 @@ type ButtonLinkProps = {
   size?: Size;
   full?: boolean;
   className?: string;
+  state?: unknown;
 };
 
-export function ButtonLink({ to, children, variant = 'primary', size = 'md', full = false, className }: ButtonLinkProps) {
+export function ButtonLink({
+  to,
+  children,
+  variant = 'primary',
+  size = 'md',
+  full = false,
+  className,
+  state,
+}: ButtonLinkProps) {
   return (
-    <Link to={to} className={cx(buttonClass(variant, size, full), className)}>
+    <Link to={to} state={state} className={cx(buttonClass(variant, size, full), className)}>
       {children}
     </Link>
   );
@@ -47,11 +56,6 @@ export function Chip({
       {children}
     </button>
   );
-}
-
-export function Card({ children, className, as = 'div' }: { children: ReactNode; className?: string; as?: 'div' | 'article' | 'section' }) {
-  const Tag = as;
-  return <Tag className={cx(styles.card, className)}>{children}</Tag>;
 }
 
 export function Stat({ value, label }: { value: ReactNode; label: string }) {

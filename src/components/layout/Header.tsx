@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { formatNumber } from '../../lib/format';
+import { formatNumber, pointsWord } from '../../lib/format';
+import { scrollToId } from '../../lib/scroll';
 import { logoUrl } from '../../lib/assets';
 import { useApp } from '../../store/AppState';
 import { ButtonLink } from '../ui/primitives';
@@ -17,6 +18,7 @@ export function Header() {
   const location = useLocation();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
+  const from = location.pathname + location.search;
 
   useEffect(() => {
     setMenuOpen(false);
@@ -24,16 +26,8 @@ export function Header() {
 
   const scrollToDirections = () => {
     setMenuOpen(false);
-    const scroll = () =>
-      document.getElementById('directions')?.scrollIntoView({
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-      });
-    if (location.pathname !== '/') {
-      navigate('/');
-      window.setTimeout(scroll, 80);
-    } else {
-      scroll();
-    }
+    if (location.pathname !== '/') navigate('/');
+    scrollToId('directions');
   };
 
   return (
@@ -64,9 +58,13 @@ export function Header() {
 
         <div className={styles.actions}>
           {state.user && (
-            <Link to="/cabinet" className={styles.points} aria-label={`Баланс: ${formatNumber(state.points)} баллов`}>
+            <Link
+              to="/cabinet"
+              className={styles.points}
+              aria-label={`Баланс: ${formatNumber(state.points)} ${pointsWord(state.points)}`}
+            >
               <span className={styles.pointsValue}>{formatNumber(state.points)}</span>
-              <span className={styles.pointsLabel}>баллов</span>
+              <span className={styles.pointsLabel}>{pointsWord(state.points)}</span>
             </Link>
           )}
           {state.user ? (
@@ -74,7 +72,7 @@ export function Header() {
               {state.user.name}
             </Link>
           ) : (
-            <ButtonLink to="/login" variant="secondary" size="sm">
+            <ButtonLink to="/login" state={{ from }} variant="secondary" size="sm">
               Войти
             </ButtonLink>
           )}
@@ -99,21 +97,39 @@ export function Header() {
                 Направления
               </button>
               {NAV.map((item) => (
-                <NavLink key={item.to} to={item.to} className={styles.mobileLink}>
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  className={styles.mobileLink}
+                  onClick={() => setMenuOpen(false)}
+                >
                   {item.label}
                 </NavLink>
               ))}
               {state.user ? (
                 <>
-                  <NavLink to="/cabinet" className={styles.mobileLink}>
-                    Кабинет · {formatNumber(state.points)} баллов
+                  <NavLink
+                    to="/cabinet"
+                    className={styles.mobileLink}
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    Кабинет · {formatNumber(state.points)} {pointsWord(state.points)}
                   </NavLink>
-                  <NavLink to="/profile" className={styles.mobileLink}>
+                  <NavLink
+                    to="/profile"
+                    className={styles.mobileLink}
+                    onClick={() => setMenuOpen(false)}
+                  >
                     Профиль
                   </NavLink>
                 </>
               ) : (
-                <NavLink to="/login" className={styles.mobileLink}>
+                <NavLink
+                  to="/login"
+                  state={{ from }}
+                  className={styles.mobileLink}
+                  onClick={() => setMenuOpen(false)}
+                >
                   Войти
                 </NavLink>
               )}
