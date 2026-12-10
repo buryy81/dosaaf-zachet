@@ -88,6 +88,10 @@ export function reducer(state: AppState, action: Action): AppState {
     case 'SET_INTERESTS':
       return { ...state, interests: action.interests };
 
+    case 'SET_BIRTHDAY':
+      if (!state.user) return state;
+      return { ...state, user: { ...state.user, birthday: action.birthday } };
+
     case 'RESET':
       return { ...initialState, user: state.user };
 

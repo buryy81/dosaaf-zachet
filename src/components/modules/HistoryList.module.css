@@ -1,0 +1,53 @@
+.list {
+  display: grid;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.row:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.main {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.meta {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.amount {
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.amount[data-type='earn'] {
+  color: var(--ok);
+}
+
+.amount[data-type='spend'] {
+  color: var(--ink);
+}
+
+.empty {
+  padding: 20px 0;
+  color: var(--ink-2);
+  font-size: 15px;
+}

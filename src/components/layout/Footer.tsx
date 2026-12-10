@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { PHOTOS } from '../../data/photos';
 import { logoUrl } from '../../lib/assets';
 import { useApp } from '../../store/AppState';
@@ -11,7 +11,14 @@ import styles from './layout.module.css';
 export function Footer() {
   const { dispatch } = useApp();
   const toast = useToast();
+  const navigate = useNavigate();
   const [creditsOpen, setCreditsOpen] = useState(false);
+
+  const goToRules = () => {
+    const scroll = () => document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth' });
+    navigate('/');
+    window.setTimeout(scroll, 80);
+  };
 
   const reset = () => {
     if (window.confirm('Сбросить прогресс? Баллы и достижения вернутся к стартовым.')) {
@@ -56,9 +63,9 @@ export function Footer() {
 
           <div className={styles.footerCol}>
             <p className={styles.footerTitle}>Программа</p>
-            <a href="#faq" className={styles.footerLink}>
+            <button type="button" className={styles.footerLink} onClick={goToRules}>
               Правила
-            </a>
+            </button>
             <button type="button" className={styles.footerLink} onClick={() => setCreditsOpen(true)}>
               Источники фото
             </button>

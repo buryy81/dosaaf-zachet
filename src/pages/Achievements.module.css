@@ -1,0 +1,153 @@
+.page {
+  padding: 48px 0 var(--section-y);
+}
+
+.head {
+  max-width: 760px;
+  display: grid;
+  gap: 14px;
+  margin-bottom: 36px;
+}
+
+.lead {
+  max-width: 58ch;
+}
+
+.counter {
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.counter strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.search {
+  height: 46px;
+  width: min(360px, 100%);
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.search:hover {
+  border-color: var(--ink-2);
+}
+
+.search:focus {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(20, 22, 26, 0.08);
+}
+
+.secretToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.secretToggle:hover {
+  color: var(--ink);
+}
+
+.check {
+  width: 36px;
+  height: 20px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  position: relative;
+  transition: background-color 160ms ease;
+}
+
+.check::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ink-2);
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease;
+}
+
+.check[data-on='true'] {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.check[data-on='true']::after {
+  transform: translateX(16px);
+  background: #fff;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  margin-bottom: 32px;
+  padding-bottom: 6px;
+  scrollbar-width: none;
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+.chips > * {
+  flex: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px 24px;
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding-top: 28px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px 12px;
+  }
+
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chip {
+    flex: none;
+  }}

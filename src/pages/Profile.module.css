@@ -1,0 +1,159 @@
+.page {
+  padding: 48px 0 var(--section-y);
+}
+
+.head {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 32px;
+  max-width: 640px;
+}
+
+.lead {
+  max-width: 56ch;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.card {
+  background: var(--surface);
+  padding: 28px;
+  display: grid;
+  gap: 18px;
+}
+
+.cardTitle {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.015em;
+}
+
+.fields {
+  display: grid;
+  gap: 14px;
+  max-width: 460px;
+}
+
+.interests {
+  display: grid;
+  gap: 6px;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+
+.aside {
+  display: grid;
+  gap: 24px;
+}
+
+.summary {
+  display: grid;
+  gap: 16px;
+}
+
+.summary > div {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.summary > div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.summaryLabel {
+  flex-basis: 100%;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.summaryValue {
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.summaryWord {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.summarySmall {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.link {
+  font-size: 13px;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line);
+}
+
+.link:hover {
+  color: var(--red);
+}
+
+.text {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.refBox {
+  background: var(--surface-2);
+  padding: 12px 14px;
+  border-radius: var(--radius-btn);
+}
+
+.refLink {
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page {
+    padding-top: 28px;
+  }
+}

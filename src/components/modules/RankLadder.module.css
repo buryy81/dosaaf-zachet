@@ -1,0 +1,61 @@
+.scroller {
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ladder {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  min-width: 100%;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 12px 0 0;
+  border-top: 3px solid var(--line);
+  scroll-snap-align: start;
+}
+
+.passed {
+  border-top-color: var(--ink);
+}
+
+.current {
+  border-top-color: var(--red);
+}
+
+.range {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.current .range,
+.current .title {
+  color: var(--red);
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.level {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 760px) {
+  .ladder {
+    grid-auto-columns: 120px;
+  }
+}

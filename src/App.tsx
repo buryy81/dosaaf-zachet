@@ -13,11 +13,19 @@ export function App() {
 
   return (
     <>
-      <a className="skip" href="#main">
+      <a
+        className="skip"
+        href="#main"
+        onClick={(event) => {
+          event.preventDefault();
+          const main = document.getElementById('main');
+          main?.focus();
+        }}
+      >
         К содержимому
       </a>
       <Header />
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <AppRoutes />
       </main>
       <Footer />

@@ -51,7 +51,7 @@ async function main() {
         const out = path.join(OUT, `${slug}-${size}.webp`);
         await sharp(src)
           .resize(size, size, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
-          .webp({ quality: size === 448 ? 46 : 64 })
+          .webp({ quality: size === 448 ? 36 : 46 })
           .toFile(out);
         total += (await fs.stat(out)).size;
       }

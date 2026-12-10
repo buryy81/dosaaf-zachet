@@ -1,0 +1,86 @@
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--surface-2);
+}
+
+.merch {
+  aspect-ratio: 4 / 3;
+  background: var(--navy);
+  color: rgba(255, 255, 255, 0.92);
+  display: flex;
+  align-items: flex-end;
+  padding: 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+.merch svg {
+  position: absolute;
+  right: -14px;
+  top: -14px;
+  width: 58%;
+  height: auto;
+  color: rgba(255, 255, 255, 0.12);
+}
+
+.merch span {
+  position: relative;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  max-width: 12ch;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 14px;
+  flex: 1;
+}
+
+.badges {
+  display: flex;
+  gap: 6px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.text {
+  font-size: 14px;
+  color: var(--ink-2);
+  flex: 1;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.price {
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.missing {
+  font-size: 13px;
+  color: var(--ink-2);
+}

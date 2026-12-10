@@ -1,0 +1,83 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  text-align: left;
+  padding: 8px;
+  border-radius: var(--radius-btn);
+  transition: background-color 160ms ease;
+  width: 100%;
+}
+
+.card:hover {
+  background: var(--surface-2);
+}
+
+.stickerWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+}
+
+.sticker {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 220ms ease;
+}
+
+.card:hover .sticker {
+  transform: translateY(-3px);
+}
+
+.lock {
+  position: absolute;
+  right: 6%;
+  top: 6%;
+  color: var(--ink);
+  background: rgba(247, 247, 245, 0.92);
+  border-radius: 50%;
+  padding: 4px;
+}
+
+.locked .sticker {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+.locked .title {
+  color: var(--ink-2);
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.sm .title {
+  font-size: 13px;
+}
+
+.sm .meta {
+  font-size: 12px;
+}
+
+.md .stickerWrap {
+  max-width: 180px;
+}
+
+.sm .stickerWrap {
+  max-width: 120px;
+}

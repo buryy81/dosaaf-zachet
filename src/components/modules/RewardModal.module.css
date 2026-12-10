@@ -1,0 +1,47 @@
+.body {
+  display: grid;
+  gap: 14px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.text {
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.rows {
+  display: grid;
+  gap: 0;
+  margin: 4px 0;
+  border-top: 1px solid var(--line);
+}
+
+.rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.rows dt {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.rows dd {
+  margin: 0;
+  font-weight: 700;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  font-size: 13px;
+  color: var(--ink-2);
+}
