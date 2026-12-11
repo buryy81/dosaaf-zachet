@@ -11,8 +11,8 @@ export type Direction = {
 export const DIRECTIONS: Direction[] = [
   {
     id: 'auto',
-    title: 'Автошкола и вождение',
-    text: 'Категории A, B, C, D, E, контраварийная подготовка и МКПП.',
+    title: 'Авто и море',
+    text: 'Категории A–E, ГИМС и судоводители, контраварийная подготовка.',
     category: 'driving',
     photoId: 'driving',
   },

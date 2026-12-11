@@ -329,3 +329,79 @@
     gap: 8px;
   }
 }
+
+/* ---------- Площадки ---------- */
+
+.places {
+  border-top: 1px solid var(--line);
+}
+
+.placeRow {
+  display: grid;
+  grid-template-columns: 190px 1fr auto;
+  gap: 24px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.placeRow:hover .placeTitle {
+  color: var(--red);
+}
+
+.placeRow:hover .placeLink {
+  color: var(--ink);
+}
+
+.placeDirection {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.placeBody {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.placeTitle {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: color 140ms ease;
+}
+
+.placeNote {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.placeLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: color 140ms ease;
+}
+
+.placeLink svg {
+  flex: none;
+}
+
+@media (max-width: 860px) {
+  .placeRow {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 16px 0;
+  }
+
+  .placeDirection {
+    font-size: 12px;
+  }
+
+  .placeTitle {
+    font-size: 16px;
+  }
+}

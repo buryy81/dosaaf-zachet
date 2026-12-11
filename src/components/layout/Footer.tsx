@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { PHOTOS } from '../../data/photos';
+import { PLACES } from '../../data/places';
 import { logoUrl } from '../../lib/assets';
 import { scrollToId } from '../../lib/scroll';
 import { useApp } from '../../store/AppState';
@@ -72,6 +73,21 @@ export function Footer() {
             <button type="button" className={styles.footerLink} onClick={reset}>
               Сбросить демо
             </button>
+          </div>
+
+          <div className={styles.footerCol}>
+            <p className={styles.footerTitle}>Площадки</p>
+            {PLACES.map((place) => (
+              <a
+                key={place.id}
+                href={place.url}
+                target="_blank"
+                rel="noreferrer noopener"
+                className={styles.footerLink}
+              >
+                {place.short}
+              </a>
+            ))}
           </div>
 
           <div className={styles.footerCol}>

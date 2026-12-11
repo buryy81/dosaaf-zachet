@@ -7,6 +7,7 @@ import { RankLadder } from '../components/modules/RankLadder';
 import { ACHIEVEMENT_BY_ID } from '../data/achievements';
 import { DIRECTIONS } from '../data/directions';
 import { PHOTO_BY_ID } from '../data/photos';
+import { PLACES } from '../data/places';
 import { photoUrl, iconUrl } from '../lib/assets';
 import { scrollToId } from '../lib/scroll';
 import { formatDate, daysUntil } from '../lib/date';
@@ -190,7 +191,40 @@ export function Home() {
         </div>
       </Section>
 
-      <Section tone="surface" title="От рекрута до легенды" lead="Звание зависит от числа собранных достижений.">
+      <Section
+        id="places"
+        tone="surface"
+        title="Где это происходит"
+        lead="Сайт — концепт программы лояльности. Эти организации ДОСААФ работают уже сейчас: там учат, стреляют, летают и дрессируют."
+      >
+        <ul className={styles.places}>
+          {PLACES.map((place) => (
+            <li key={place.id}>
+              <a
+                className={styles.placeRow}
+                href={place.url}
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                <span className={styles.placeDirection}>{place.direction}</span>
+                <span className={styles.placeBody}>
+                  <span className={styles.placeTitle}>{place.title}</span>
+                  <span className={styles.placeNote}>{place.note}</span>
+                </span>
+                <span className={styles.placeLink}>
+                  {place.domain}
+                  <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true">
+                    <path d="M3 9L9 3M9 3H4M9 3v5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                  </svg>
+                  <span className="visually-hidden">Откроется в новой вкладке</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section title="От рекрута до легенды" lead="Звание зависит от числа собранных достижений.">
         <RankLadder currentLevel={currentLevel} />
         <p className={styles.rankCaption}>
           {state.user
